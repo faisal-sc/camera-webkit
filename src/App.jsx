@@ -13,6 +13,7 @@ let nextId = 1
 export default function App() {
   const [images, setImages] = useState([])
   const [showCamera, setShowCamera] = useState(false)
+  const [showActionSheet, setShowActionSheet] = useState(false)
   const [message, setMessage] = useState(null)
   const cameraInputRef = useRef(null)
   const galleryInputRef = useRef(null)
@@ -69,6 +70,22 @@ export default function App() {
   }
 
   function handleGalleryClick() {
+    if (isMobile()) {
+      setShowActionSheet(true)
+    } else {
+      galleryInputRef.current.value = ''
+      galleryInputRef.current.click()
+    }
+  }
+
+  function handleActionSheetCamera() {
+    setShowActionSheet(false)
+    cameraInputRef.current.value = ''
+    cameraInputRef.current.click()
+  }
+
+  function handleActionSheetGallery() {
+    setShowActionSheet(false)
     galleryInputRef.current.value = ''
     galleryInputRef.current.click()
   }
@@ -121,7 +138,7 @@ export default function App() {
         ref={cameraInputRef}
         type="file"
         accept="image/jpeg,image/png"
-        capture="user"
+        capture="environment"
         onChange={handleCameraInput}
         hidden
       />
@@ -137,6 +154,26 @@ export default function App() {
       <ImageGrid images={images} onRemove={removeImage} />
 
       {showCamera && <CameraModal onCapture={handleCameraCapture} onClose={() => setShowCamera(false)} />}
+
+      {showActionSheet && (
+        <div className="action-sheet-overlay" onClick={() => setShowActionSheet(false)}>
+          <div className="action-sheet" onClick={(e) => e.stopPropagation()}>
+            <div className="action-sheet-group">
+              <button className="action-sheet-btn" onClick={handleActionSheetCamera}>
+                Take Photo
+              </button>
+              <button className="action-sheet-btn" onClick={handleActionSheetGallery}>
+                Photo Library
+              </button>
+            </div>
+            <div className="action-sheet-group">
+              <button className="action-sheet-btn action-sheet-cancel" onClick={() => setShowActionSheet(false)}>
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

@@ -226,6 +226,58 @@ body {
   cursor: not-allowed;
 }
 
+/* Action sheet */
+.action-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 950;
+  padding: 8px;
+}
+
+.action-sheet {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.action-sheet-group {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 14px;
+  overflow: hidden;
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+
+.action-sheet-btn {
+  width: 100%;
+  padding: 16px;
+  border: none;
+  background: transparent;
+  font-size: 1.2rem;
+  color: #007aff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action-sheet-btn:active {
+  background: rgba(0, 0, 0, 0.08);
+}
+
+.action-sheet-group .action-sheet-btn + .action-sheet-btn {
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.action-sheet-cancel {
+  font-weight: 600;
+}
+
 /* Responsive adjustments */
 @media (min-width: 480px) {
   .image-grid {
