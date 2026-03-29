@@ -121,7 +121,7 @@ export default function App() {
         ref={cameraInputRef}
         type="file"
         accept="image/jpeg,image/png"
-        capture="environment"
+        capture="user"
         onChange={handleCameraInput}
         hidden
       />
